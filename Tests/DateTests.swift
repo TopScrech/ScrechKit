@@ -23,4 +23,20 @@ struct DateTests {
         
         #expect(result == expected)
     }
+    
+    @Test func testRelativeTimeKeepsDays() {
+        let now = Date(timeIntervalSince1970: 1_000_000_000)
+        let date = now.addingTimeInterval(-84 * 24 * 60 * 60)
+        
+        #expect(relativeTimeString(date, now: now, locale: Locale(identifier: "en")) == "84 days ago")
+        #expect(relativeTimeString(date, now: now, locale: Locale(identifier: "ru")) == "84 дня назад")
+    }
+    
+    @Test func testRelativeTimeMinutes() {
+        let now = Date(timeIntervalSince1970: 1_000_000_000)
+        let date = now.addingTimeInterval(-5 * 60)
+        
+        #expect(relativeTimeString(date, now: now, locale: Locale(identifier: "en")) == "5 minutes ago")
+        #expect(relativeTimeString(date, now: now, locale: Locale(identifier: "de")) == "vor 5 Minuten")
+    }
 }
